@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${student.id == null ? 'Добавить студента' : 'Изменить студента'})}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation('students')}"></nav>
+<main class="container py-4">
+    <h1 class="h2 mb-4" th:text="${student.id == null ? 'Добавить студента' : 'Изменить студента'}"></h1>
+    <form class="content-panel edit-form" th:action="@{/saveStudent}" th:object="${student}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <p class="text-danger" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></p>
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="name">Имя</label>
+                <input class="form-control" th:errorclass="is-invalid" type="text" th:field="*{name}" required maxlength="15">
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="surname">Фамилия</label>
+                <input class="form-control" th:errorclass="is-invalid" type="text" th:field="*{surname}" required maxlength="25">
+                <div class="invalid-feedback" th:errors="*{surname}"></div>
+            </div>
+            <div class="col-sm-8">
+                <label class="form-label" for="faculty">Факультет</label>
+                <input class="form-control" th:errorclass="is-invalid" type="text" th:field="*{faculty}" required maxlength="20">
+                <div class="invalid-feedback" th:errors="*{faculty}"></div>
+            </div>
+            <div class="col-sm-4">
+                <label class="form-label" for="age">Возраст</label>
+                <input class="form-control" th:errorclass="is-invalid" type="number" th:field="*{age}" required min="1" max="150">
+                <div class="invalid-feedback" th:errors="*{age}"></div>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <a class="btn btn-outline-secondary" th:href="@{/list}">Назад к списку</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

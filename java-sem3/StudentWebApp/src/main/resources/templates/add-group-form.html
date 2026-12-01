@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head(${group.id == null ? 'Добавить группу' : 'Изменить группу'})}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation('groups')}"></nav>
+<main class="container py-4">
+    <h1 class="h2 mb-4" th:text="${group.id == null ? 'Добавить группу' : 'Изменить группу'}"></h1>
+    <form class="content-panel edit-form" th:action="@{/saveGroup}" th:object="${group}" method="post">
+        <input type="hidden" th:field="*{id}">
+        <p class="text-danger" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></p>
+        <div class="row g-3 mb-3">
+            <div class="col-12">
+                <label class="form-label" for="name">Название группы</label>
+                <input class="form-control" th:errorclass="is-invalid" type="text" th:field="*{name}" required maxlength="30">
+                <div class="invalid-feedback" th:errors="*{name}"></div>
+            </div>
+            <div class="col-sm-8">
+                <label class="form-label" for="faculty">Факультет</label>
+                <input class="form-control" th:errorclass="is-invalid" type="text" th:field="*{faculty}" required maxlength="20">
+                <div class="invalid-feedback" th:errors="*{faculty}"></div>
+            </div>
+            <div class="col-sm-4">
+                <label class="form-label" for="course">Курс</label>
+                <input class="form-control" th:errorclass="is-invalid" type="number" th:field="*{course}" required min="1" max="6">
+                <div class="invalid-feedback" th:errors="*{course}"></div>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Сохранить</button>
+            <a class="btn btn-outline-secondary" th:href="@{/groups}">Назад к списку</a>
+        </div>
+    </form>
+</main>
+</body>
+</html>

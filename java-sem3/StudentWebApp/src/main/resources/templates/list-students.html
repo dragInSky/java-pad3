@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Студенты')}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation('students')}"></nav>
+<main class="container py-4">
+    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center mb-4">
+        <h1 class="h2 mb-0">Студенты</h1>
+        <a class="btn btn-primary" th:href="@{/addStudentForm}">Добавить студента</a>
+    </div>
+    <p class="alert alert-success" role="status" th:if="${message}" th:text="${message}"></p>
+    <div class="content-panel table-responsive">
+        <table class="table table-striped align-middle js-list-table">
+            <thead>
+            <tr>
+                <th scope="col">Имя</th>
+                <th scope="col">Фамилия</th>
+                <th scope="col">Факультет</th>
+                <th scope="col">Возраст</th>
+                <th scope="col">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="student : ${students}">
+                <td th:text="${student.name}"></td>
+                <td th:text="${student.surname}"></td>
+                <td th:text="${student.faculty}"></td>
+                <td th:text="${student.age}"></td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a class="btn btn-outline-primary btn-sm"
+                           th:href="@{/showUpdateForm(studentId=${student.id})}">Изменить</a>
+                        <form th:action="@{/deleteStudent}" method="post">
+                            <input type="hidden" name="studentId" th:value="${student.id}">
+                            <button class="btn btn-outline-danger btn-sm" type="submit">Удалить</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+<th:block th:replace="~{fragments :: tableScripts}"></th:block>
+</body>
+</html>
