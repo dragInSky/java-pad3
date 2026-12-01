@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments :: head('Учебные списки')}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation('home')}"></nav>
+<main class="container py-4">
+    <h1 class="h2 mb-3">Студенты и учебные группы</h1>
+    <p sec:authorize="isAnonymous()">Войдите в систему, чтобы открыть учебные списки.</p>
+    <a sec:authorize="isAuthenticated()" th:href="@{/list}" class="btn btn-primary">Открыть список студентов</a>
+</main>
+</body>
+</html>

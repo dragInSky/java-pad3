@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Вход')}"></head>
+<body>
+<nav th:replace="~{fragments :: navigation('login')}"></nav>
+<main class="container py-4">
+    <h1 class="h2 mb-4">Вход</h1>
+    <div class="edit-form">
+        <p class="alert alert-success" role="status" th:if="${param.registered}">Регистрация завершена. Теперь можно войти.</p>
+        <p class="alert alert-success" role="status" th:if="${param.logout}">Вы вышли из системы.</p>
+        <p class="alert alert-danger" role="alert" th:if="${param.error}">Неверный адрес или пароль.</p>
+        <form class="content-panel" th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="username">Электронная почта</label>
+                <input class="form-control" id="username" name="username" type="email"
+                       autocomplete="username" maxlength="254" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="password">Пароль</label>
+                <input class="form-control" id="password" name="password" type="password"
+                       autocomplete="current-password" maxlength="72" required>
+            </div>
+            <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+    </div>
+</main>
+</body>
+</html>
